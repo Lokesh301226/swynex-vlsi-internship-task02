@@ -1,0 +1,13 @@
+# Simulation build artifacts
+outputs/*.vvp
+*.lxt
+*.lxt2
+*.fst
+*.o
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*~
