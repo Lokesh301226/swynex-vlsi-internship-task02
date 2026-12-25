@@ -1,0 +1,23 @@
+IVERILOG := iverilog
+VVP      := vvp
+GTKWAVE  := gtkwave
+
+SRC      := inputs/specify_logic.v inputs/specify_logic_gate.v inputs/tb_specify_logic.v
+OUT_VVP  := outputs/specify_logic.vvp
+OUT_VCD  := outputs/specify_logic.vcd
+OUT_LOG  := outputs/sim.log
+
+.PHONY: all sim wave clean
+
+all: sim
+
+sim:
+	@mkdir -p outputs
+	$(IVERILOG) -g2001 -Wall -o $(OUT_VVP) $(SRC)
+	$(VVP) $(OUT_VVP) | tee $(OUT_LOG)
+
+wave: $(OUT_VCD)
+	$(GTKWAVE) $(OUT_VCD) &
+
+clean:
+	rm -f $(OUT_VVP) $(OUT_VCD) $(OUT_LOG)
